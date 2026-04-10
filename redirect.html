@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品ページへ移動中...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .emoji { font-size: 48px; margin-bottom: 16px; }
+        h1 { font-size: 18px; color: #333; margin-bottom: 12px; }
+        p { font-size: 14px; color: #666; margin-bottom: 24px; line-height: 1.6; }
+        .btn {
+            display: inline-block;
+            background: #bf0000;
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+        }
+        .btn:hover { background: #a00000; }
+        .sub { font-size: 12px; color: #999; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🛒</div>
+        <h1>商品ページへ移動します</h1>
+        <p>下のボタンをタップすると<br>ブラウザで楽天の商品ページが開きます</p>
+        <a id="shopBtn" class="btn" href="#" target="_blank" rel="noopener noreferrer">
+            楽天で商品を見る
+        </a>
+        <p class="sub">※楽天市場の公式ページに移動します</p>
+    </div>
+    <script>
+        var params = new URLSearchParams(window.location.search);
+        var url = params.get('url');
+        var btn = document.getElementById('shopBtn');
+        if (url) {
+            var decoded = decodeURIComponent(url);
+            btn.href = decoded;
+        } else {
+            btn.style.background = '#ccc';
+            btn.textContent = 'リンクが見つかりません';
+        }
+    </script>
+</body>
+</html>
